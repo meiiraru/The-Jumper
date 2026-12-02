@@ -3,7 +3,7 @@ package mlgame.gui;
 import cinnamon.gui.ParentedScreen;
 import cinnamon.gui.Screen;
 import cinnamon.gui.widgets.types.Button;
-import cinnamon.render.MatrixStack;
+import cinnamon.math.MatrixStack;
 import cinnamon.render.batch.VertexConsumer;
 import cinnamon.text.Style;
 import cinnamon.text.Text;
@@ -74,7 +74,7 @@ public class AboutScreen extends ParentedScreen {
             List<Text> wrappedLines = TextUtils.warpToWidth(line, width - 20 - 20);
             for (Text wrapped : wrappedLines) {
                 wrapped.render(VertexConsumer.MAIN, matrices, 20, y);
-                y += TextUtils.getHeight(wrapped) + wrapped.getStyle().getGuiStyle().getFont().lineGap;
+                y += TextUtils.getHeight(wrapped) + wrapped.getStyle().getGuiSkin().getFont().lineGap;
             }
         }
 

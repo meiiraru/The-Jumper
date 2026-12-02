@@ -3,9 +3,9 @@ package mlgame.gui;
 import cinnamon.gui.Screen;
 import cinnamon.gui.widgets.ContainerGrid;
 import cinnamon.gui.widgets.types.Button;
-import cinnamon.render.MatrixStack;
+import cinnamon.math.MatrixStack;
 import cinnamon.text.Text;
-import cinnamon.world.Hud;
+import cinnamon.world.gui.Hud;
 import mlgame.game.Game;
 
 import java.util.Random;
@@ -35,7 +35,7 @@ public class MainMenu extends Screen {
         //add grid to screen
         int y = (int) (height * 0.15f);
         grid.setPos((width - grid.getWidth()) / 2, y + (height - grid.getHeight() - y) / 2);
-        grid.setStyle(Hud.HUD_STYLE);
+        grid.setSkin(Hud.SKIN);
         this.addWidget(grid);
     }
 

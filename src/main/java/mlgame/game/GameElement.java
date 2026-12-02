@@ -1,9 +1,9 @@
 package mlgame.game;
 
 import cinnamon.math.Maths;
+import cinnamon.math.MatrixStack;
 import cinnamon.model.GeometryHelper;
 import cinnamon.model.Vertex;
-import cinnamon.render.MatrixStack;
 import cinnamon.render.batch.VertexConsumer;
 import org.joml.Vector2f;
 

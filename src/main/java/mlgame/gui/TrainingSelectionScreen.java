@@ -8,13 +8,13 @@ import cinnamon.gui.widgets.WidgetList;
 import cinnamon.gui.widgets.types.Button;
 import cinnamon.gui.widgets.types.ConfirmPopup;
 import cinnamon.gui.widgets.types.ContextMenu;
-import cinnamon.render.MatrixStack;
+import cinnamon.math.MatrixStack;
 import cinnamon.render.batch.VertexConsumer;
 import cinnamon.settings.ArgsOptions;
 import cinnamon.text.Style;
 import cinnamon.text.Text;
 import cinnamon.utils.*;
-import cinnamon.world.Hud;
+import cinnamon.world.gui.Hud;
 import mlgame.brain.Trainer;
 
 import java.io.File;
@@ -26,7 +26,7 @@ import java.util.Map;
 
 public class TrainingSelectionScreen extends ParentedScreen {
 
-    public static final Path TRAININGS_DIR = Path.of(ArgsOptions.WORKING_DIR.getAsString()).resolve("trainings");
+    public static final Path TRAININGS_DIR = Path.of(ArgsOptions.WORKING_DIR.get()).resolve("trainings");
 
     private static final Map<Path, Trainer> trainings = new HashMap<>();
 
@@ -36,7 +36,7 @@ public class TrainingSelectionScreen extends ParentedScreen {
         super(parentScreen);
         trainingsList = new WidgetList(0, 0, 0, 0, 4);
         trainingsList.setBackground(true);
-        trainingsList.setStyle(Hud.HUD_STYLE);
+        trainingsList.setSkin(Hud.SKIN);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class TrainingSelectionScreen extends ParentedScreen {
             updateList();
         });
         header.addWidget(newTrainingButton);
-        header.setStyle(Hud.HUD_STYLE);
+        header.setSkin(Hud.SKIN);
 
         //back button
         Button closeButton = new Button(0, 0, 16, 16, null, button -> close());
@@ -102,7 +102,7 @@ public class TrainingSelectionScreen extends ParentedScreen {
                     Trainer trainer = trainings.computeIfAbsent(trainingPath, Trainer::new);
 
                     TrainingListEntry entry = new TrainingListEntry(w, trainer);
-                    entry.setStyle(Hud.HUD_STYLE);
+                    entry.setSkin(Hud.SKIN);
                     trainingsList.addWidget(entry);
 
                     //context menu
@@ -141,8 +141,8 @@ public class TrainingSelectionScreen extends ParentedScreen {
                                         return;
 
                                     if (trainer.training) {
-                                        ConfirmPopup.OK pop = new ConfirmPopup.OK(Text.of("Stop the training before deleting"));
-                                        pop.setStyle(Hud.HUD_STYLE);
+                                        ConfirmPopup.OK pop = new ConfirmPopup.OK(Text.of("Stop the training before deleting"), () -> {});
+                                        pop.setSkin(Hud.SKIN);
                                         UIHelper.setPopup(width / 2, height / 2, pop);
                                         pop.open();
                                         return;
@@ -153,7 +153,7 @@ public class TrainingSelectionScreen extends ParentedScreen {
                                     updateList();
                                 }
                         );
-                        popup.setStyle(Hud.HUD_STYLE);
+                        popup.setSkin(Hud.SKIN);
                         UIHelper.setPopup(width / 2, height / 2, popup);
                         popup.open();
                     });

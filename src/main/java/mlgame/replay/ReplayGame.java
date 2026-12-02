@@ -2,7 +2,7 @@ package mlgame.replay;
 
 import cinnamon.Client;
 import cinnamon.gui.Screen;
-import cinnamon.render.MatrixStack;
+import cinnamon.math.MatrixStack;
 import cinnamon.render.batch.VertexConsumer;
 import cinnamon.text.Style;
 import cinnamon.text.Text;

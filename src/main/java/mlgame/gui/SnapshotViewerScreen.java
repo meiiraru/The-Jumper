@@ -8,10 +8,10 @@ import cinnamon.gui.widgets.WidgetList;
 import cinnamon.gui.widgets.types.Button;
 import cinnamon.gui.widgets.types.ComboBox;
 import cinnamon.gui.widgets.types.TextField;
-import cinnamon.render.MatrixStack;
+import cinnamon.math.MatrixStack;
 import cinnamon.text.Text;
 import cinnamon.utils.Resource;
-import cinnamon.world.Hud;
+import cinnamon.world.gui.Hud;
 import mlgame.brain.SnapshotData;
 import mlgame.brain.Trainer;
 import mlgame.replay.Replay;
@@ -39,7 +39,7 @@ public class SnapshotViewerScreen extends ParentedScreen {
 
         this.list = new WidgetList(0, 0, 0, 0, 4);
         this.list.setBackground(true);
-        this.list.setStyle(Hud.HUD_STYLE);
+        this.list.setSkin(Hud.SKIN);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class SnapshotViewerScreen extends ParentedScreen {
         TextField field = new TextField(20, 20, width - 20 - 20 - 20 - 4, 20);
         field.setFilter(Character::isDigit);
         field.setHintText(Text.of("Filter by generation..."));
-        field.setStyle(Hud.HUD_STYLE);
+        field.setSkin(Hud.SKIN);
         field.setText(filter);
         field.setListener(srt -> {
             filter = srt;
@@ -57,7 +57,7 @@ public class SnapshotViewerScreen extends ParentedScreen {
 
         //sort button
         ComboBox sortButton = new ComboBox(field.getX() + field.getWidth() + 4, 20, 20, 20);
-        sortButton.setStyle(Hud.HUD_STYLE);
+        sortButton.setSkin(Hud.SKIN);
         sortButton.addEntry(SortMode.GEN_DESC.text, null, b -> {
             sortMode = SortMode.GEN_DESC;
             sortButton.setTooltip(Text.of("Sort By:\n").append(sortMode.text));
@@ -166,7 +166,7 @@ public class SnapshotViewerScreen extends ParentedScreen {
             });
             this.generation = generation;
             this.fitness = fitness;
-            this.setStyle(Hud.HUD_STYLE);
+            this.setSkin(Hud.SKIN);
         }
     }
 

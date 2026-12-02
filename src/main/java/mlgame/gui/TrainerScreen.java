@@ -8,14 +8,13 @@ import cinnamon.gui.widgets.ContainerGrid;
 import cinnamon.gui.widgets.Widget;
 import cinnamon.gui.widgets.types.Button;
 import cinnamon.gui.widgets.types.Label;
-import cinnamon.math.Rotation;
+import cinnamon.math.MatrixStack;
 import cinnamon.model.GeometryHelper;
-import cinnamon.render.MatrixStack;
 import cinnamon.render.batch.VertexConsumer;
 import cinnamon.text.Style;
 import cinnamon.text.Text;
 import cinnamon.utils.*;
-import cinnamon.world.Hud;
+import cinnamon.world.gui.Hud;
 import mlgame.brain.SnapshotData;
 import mlgame.brain.Trainer;
 import mlgame.replay.Replay;
@@ -74,19 +73,19 @@ public class TrainerScreen extends ParentedScreen {
         addWidget(actionGrid);
 
         startTraining = new Button(0, 0, width - 8, 20, Text.of("Start Training"), button -> trainer.startTraining());
-        startTraining.setStyle(Hud.HUD_STYLE);
+        startTraining.setSkin(Hud.SKIN);
         actionGrid.addWidget(startTraining);
 
         stopTraining = new Button(0, 0, width - 8, 20, Text.of("Stop Training"), button -> trainer.stopTraining());
-        stopTraining.setStyle(Hud.HUD_STYLE);
+        stopTraining.setSkin(Hud.SKIN);
         actionGrid.addWidget(stopTraining);
 
         Button takeSnapshot = new Button(0, 0, width - 8, 20, Text.of("Take Snapshot"), button -> trainer.snapshot());
-        takeSnapshot.setStyle(Hud.HUD_STYLE);
+        takeSnapshot.setSkin(Hud.SKIN);
         actionGrid.addWidget(takeSnapshot);
 
         Button viewSnapshots = new Button(0, 0, width - 8, 20, Text.of("View Snapshots"), button -> client.setScreen(new SnapshotViewerScreen(trainer, this)));
-        viewSnapshots.setStyle(Hud.HUD_STYLE);
+        viewSnapshots.setSkin(Hud.SKIN);
         actionGrid.addWidget(viewSnapshots);
 
         replayBest = new Button(0, 0, width - 8, 20, Text.of("Replay Best"), button -> {
@@ -96,7 +95,7 @@ public class TrainerScreen extends ParentedScreen {
             else
                 Toast.addToast("Missing replay file!").type(Toast.ToastType.ERROR);
         });
-        replayBest.setStyle(Hud.HUD_STYLE);
+        replayBest.setSkin(Hud.SKIN);
         actionGrid.addWidget(replayBest);
 
         playRandom = new Button(0, 0, width - 8, 20, Text.of("Play Random Seed"), button -> {
@@ -107,11 +106,11 @@ public class TrainerScreen extends ParentedScreen {
             else
                 Toast.addToast("Missing replay!").type(Toast.ToastType.ERROR);
         });
-        playRandom.setStyle(Hud.HUD_STYLE);
+        playRandom.setSkin(Hud.SKIN);
         actionGrid.addWidget(playRandom);
 
         Button openFolder = new Button(0, 0, width - 8, 20, Text.of("Open Training Folder"), button -> IOUtils.openInExplorer(trainer.trainingPath));
-        openFolder.setStyle(Hud.HUD_STYLE);
+        openFolder.setSkin(Hud.SKIN);
         actionGrid.addWidget(openFolder);
 
         //graph buttons
@@ -124,7 +123,7 @@ public class TrainerScreen extends ParentedScreen {
             rebuildGraph();
         });
         minus.setTooltip(Text.of("Show Less"));
-        minus.setStyle(Hud.HUD_STYLE);
+        minus.setSkin(Hud.SKIN);
         graphButtonGrid.addWidget(minus);
 
         Button plus = new Button(0, 0, 8, 8, Text.of("+"), button -> {
@@ -132,7 +131,7 @@ public class TrainerScreen extends ParentedScreen {
             rebuildGraph();
         });
         plus.setTooltip(Text.of("Show More"));
-        plus.setStyle(Hud.HUD_STYLE);
+        plus.setSkin(Hud.SKIN);
         graphButtonGrid.addWidget(plus);
 
         //back button
@@ -277,7 +276,7 @@ public class TrainerScreen extends ParentedScreen {
 
         matrices.pushMatrix();
         matrices.translate(4 + 1, y0 + (y1 - y0) / 2f, 0);
-        matrices.rotate(Rotation.Z.rotationDeg(-90f));
+        matrices.rotateZ(-90f);
         Text.of("Fitness").withStyle(style).render(VertexConsumer.MAIN, matrices, 0, 0, Alignment.TOP_CENTER);
         matrices.popMatrix();
     }

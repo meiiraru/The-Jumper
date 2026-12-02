@@ -2,7 +2,7 @@ package mlgame;
 
 import cinnamon.Cinnamon;
 import cinnamon.Client;
-import cinnamon.events.EventType;
+import cinnamon.events.Events;
 import mlgame.gui.MainMenu;
 import org.lwjgl.glfw.GLFW;
 
@@ -19,14 +19,14 @@ public class Main {
         Cinnamon.WIDTH = (int) (w * s);
         Cinnamon.HEIGHT = (int) (h * s);
         Client client = Client.getInstance();
-        client.events.registerEvent(EventType.WINDOW_RESIZE, event -> {
+        Events.WINDOW_RESIZE.register("mlgame:window_resize", (w, h) -> {
             client.window.setResizable(false);
             client.window.updateSize((int) (w * s), (int) (h * s), s, true);
         });
-        client.events.registerEvent(EventType.KEY_PRESS, event -> {
+        Events.KEY_PRESS.register("mlgame:key_press", (key, scancode, action, mods) -> {
             //key, scancode, action, mods
-            if ((int) event[2] == GLFW.GLFW_PRESS) {
-                switch ((int) event[0]) {
+            if ((int) action == GLFW.GLFW_PRESS) {
+                switch ((int) key) {
                     case GLFW.GLFW_KEY_MINUS, GLFW.GLFW_KEY_KP_SUBTRACT -> {
                         s = Math.max(1f, s - 1f);
                         client.window.setSize((int) (w * s), (int) (h * s));

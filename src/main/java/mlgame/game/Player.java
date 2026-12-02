@@ -1,7 +1,7 @@
 package mlgame.game;
 
-import cinnamon.math.collision.AABB;
 import cinnamon.math.collision.Hit;
+import cinnamon.math.collision.shape.AABB;
 import org.joml.Vector3f;
 
 public class Player extends GameElement {
@@ -49,7 +49,7 @@ public class Player extends GameElement {
 
             //sweep test
             AABB elementBB = getAABBForElement(element);
-            Hit hit = thisBB.sweepAABB(elementBB, tempVel);
+            Hit hit = thisBB.sweep(elementBB, tempVel);
             if (hit != null && hit.tNear() >= 0f && (resultCollision == null || hit.tNear() < resultCollision.tNear())) {
                 resultCollision = hit;
                 resultElement = (Platform) element;
